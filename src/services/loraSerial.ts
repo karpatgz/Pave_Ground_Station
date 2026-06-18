@@ -383,9 +383,24 @@ export class LoRaSerialClient {
     const ts = Number(obj.ts);
 
     if (!Number.isFinite(lat) || !Number.isFinite(lon) || !Number.isFinite(conf)) {
-      console.warn("[LoRaSerial] Dropping malformed detection:", raw);
+      console.warn("[LoRaSerial] Dropping malformed detection (non-numeric lat/lon/conf):", raw);
       return;
     }
+
+    // Range-check the GPS coordinates. A detection whose lat/lon are finite but
+    // out of range (e.g. raw deg*1e7 integers that were never divided down, or a
+    // swapped lat/lon pair) would otherwise pass the finite check, never error,
+    // and then silently vanish because it falls outside the ROI grid. Logging the
+    // offending values here makes "coordinates are bad" diagnosable from the console.
+    if (lat < -90 || lat > 90 || lon < -180 || lon > 180) {
+      console.warn(
+        `[LoRaSerial] Dropping detection with out-of-range coordinates: lat=${lat}, lon=${lon}`,
+        raw
+      );
+      return;
+    }
+
+    console.debug(`[LoRaSerial] Detection lat=${lat}, lon=${lon}, conf=${conf}`);
 
     const trackId = obj.tid !== undefined && obj.tid !== null ? Number(obj.tid) : undefined;
 

@@ -8,6 +8,7 @@ playwright-report/
 playwright/.cache/
 CLAUDE.md
 CONCEPTUAL_MODEL.md
+docs/lora-coordinate-logging.md
 
 # Rust / Tauri build output
 src-tauri/target/
