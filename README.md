@@ -250,8 +250,8 @@ const MISSION_POLYGON: [number, number][] = [
 
 This ground station is part of the PAVE Search UAV victim detection system:
 
-- **Edge Detection** — YOLO11-based detection running on NVIDIA Jetson Orin Nano
-- **RGB-Thermal Fusion** — Multi-modal late fusion for robust victim detection
+- **Edge Detection** — YOLOv8-based detection running on NVIDIA Jetson Nano
+- **RGB Inference** — Multi-modal late fusion for robust victim detection
 - **LoRa Communication** — Data-only transmission for bandwidth efficiency
 
 ## License
