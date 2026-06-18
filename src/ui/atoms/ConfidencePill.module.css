@@ -1,0 +1,35 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-weight: 700;
+  font-size: 12px;
+  background: color-mix(in oklab, var(--card) 90%, var(--bg));
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.75;
+}
+
+.good {
+  color: color-mix(in oklab, var(--good) 86%, var(--text));
+  border-color: color-mix(in oklab, var(--good) 26%, var(--border));
+}
+
+.warn {
+  color: color-mix(in oklab, var(--warn) 86%, var(--text));
+  border-color: color-mix(in oklab, var(--warn) 26%, var(--border));
+}
+
+.bad {
+  color: color-mix(in oklab, var(--bad) 86%, var(--text));
+  border-color: color-mix(in oklab, var(--bad) 26%, var(--border));
+}
+

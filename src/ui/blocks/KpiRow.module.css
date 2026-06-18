@@ -1,0 +1,133 @@
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1.35fr 1.35fr;
+  gap: 14px;
+}
+
+.kpi,
+.kpiWide {
+  padding: 16px 16px 14px;
+}
+
+.kpiTitle {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.kpiValue {
+  margin-top: 10px;
+  font-size: 28px;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+}
+
+.kpiSub {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.split {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.ring {
+  width: 70px;
+  height: 70px;
+  border-radius: 999px;
+  background: conic-gradient(var(--accent) calc(var(--p) * 1%), color-mix(in oklab, var(--border) 70%, transparent) 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ringInner {
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 850;
+  font-size: 12px;
+}
+
+.spark {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 70px;
+  width: 96px;
+  padding: 10px 10px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--card) 88%, var(--bg));
+}
+
+.sparkBar {
+  width: 6px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--good) 85%, white), var(--good));
+  opacity: 0.95;
+}
+
+.sparkPlaceholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 70px;
+  width: 96px;
+  padding: 10px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--card) 88%, var(--bg));
+}
+
+.sparkPlaceholderText {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--muted);
+  opacity: 0.5;
+}
+
+.sparkPlaceholderNote {
+  font-size: 10px;
+  color: var(--muted);
+  opacity: 0.6;
+  text-align: center;
+}
+
+.bottomNote {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 1300px) {
+  .row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .kpi,
+  .kpiWide {
+    padding: 14px 14px 12px;
+  }
+  .kpiValue {
+    font-size: 24px;
+  }
+}

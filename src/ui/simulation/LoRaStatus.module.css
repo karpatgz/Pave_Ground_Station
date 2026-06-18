@@ -1,0 +1,101 @@
+.status {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  border-radius: var(--radius-lg);
+  font-size: 13px;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.connected {
+  background: color-mix(in oklab, var(--good) 12%, transparent);
+  border: 1px solid color-mix(in oklab, var(--good) 25%, transparent);
+}
+
+.disconnected {
+  background: color-mix(in oklab, var(--bad) 12%, transparent);
+  border: 1px solid color-mix(in oklab, var(--bad) 25%, transparent);
+}
+
+.connectionIndicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.connected .connectionIndicator {
+  color: var(--good);
+}
+
+.disconnected .connectionIndicator {
+  color: var(--bad);
+}
+
+.connectionLabel {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.metrics {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.metric {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.metricLabel {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.metricValue {
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.divider {
+  width: 1px;
+  height: 16px;
+  background: var(--border);
+}
+
+.good {
+  color: var(--good);
+}
+
+.warn {
+  color: var(--warn);
+}
+
+.bad {
+  color: var(--bad);
+}
+
+@media (max-width: 720px) {
+  .status {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .metrics {
+    margin-left: 0;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .divider {
+    display: none;
+  }
+}

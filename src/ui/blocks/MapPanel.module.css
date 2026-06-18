@@ -1,0 +1,178 @@
+.wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.mapContainer {
+  position: absolute;
+  inset: 0;
+}
+
+/* MapLibre default overrides */
+.mapContainer :global(.maplibregl-ctrl-attrib) {
+  display: none;
+}
+
+/* ROI count badges */
+.roiCountBadge {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.94);
+  border: 2px solid rgba(15, 23, 42, 0.86);
+  color: #0f172a;
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22), 0 0 0 4px rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+  z-index: 120 !important;
+}
+
+/* Victim Markers */
+.victimMarker {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: white;
+  border: 3px solid white;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1), 0 0 20px rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /*
+   * Do not transition `transform` on the marker root.
+   * MapLibre owns that transform for map positioning; transitioning it makes
+   * markers visually trail their real lng/lat, which can make a marker appear
+   * inside a different ROI cell than the coordinate counted by the grid.
+   */
+  transition:
+    box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.victimMarker:hover {
+  z-index: 100 !important;
+}
+
+.victimMarker_selected {
+  box-shadow: 0 0 0 4px rgba(255, 77, 41, 0.3), 0 8px 24px rgba(0, 0, 0, 0.2);
+  z-index: 101 !important;
+}
+
+.victimMarkerInner {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.victimMarker_detected .victimMarkerInner {
+  background: #22c55e;
+  color: rgba(34, 197, 94, 0.5);
+}
+
+.victimMarker_newPrediction .victimMarkerInner {
+  background: #ff4d29;
+  color: rgba(255, 77, 41, 0.5);
+}
+
+.victimMarker_confirmed .victimMarkerInner {
+  background: #3b82f6;
+  color: rgba(59, 130, 246, 0.5);
+}
+
+.victimMarker_rescued .victimMarkerInner {
+  background: #10b981;
+  color: rgba(16, 185, 129, 0.5);
+}
+
+/* Vehicle Markers */
+.vehicleMarker {
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+}
+
+.vehicleSvg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+}
+
+.vehicleMarker_online .vehicleSvg {
+  color: #10b981;
+}
+
+.vehicleMarker_offline .vehicleSvg {
+  color: #94a3b8;
+}
+
+.vehicleLabel {
+  position: absolute;
+  top: 36px;
+  left: 16px;
+  transform: translateX(-50%);
+  font-size: 10px;
+  font-weight: 800;
+  color: #0f172a;
+  background: white;
+  padding: 2px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  transition: all 0.2s ease;
+  pointer-events: none;
+}
+
+.vehicleMarker:hover .vehicleLabel {
+  opacity: 1;
+  transform: translateX(-50%) translateY(2px);
+}
+
+/* User Location */
+.userMarker {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.userMarkerPulse {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(59, 130, 246, 0.3);
+  animation: userPulse 2s ease-out infinite;
+}
+
+.userMarkerDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #3b82f6;
+  border: 2px solid white;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+  z-index: 1;
+}
+
+@keyframes userPulse {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(3); opacity: 0; }
+}

@@ -1,0 +1,40 @@
+.demoBanner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f6b94b22 0%, #ff5a3a18 100%);
+  border: 1px solid color-mix(in oklab, var(--warn) 40%, transparent);
+  color: color-mix(in oklab, var(--warn) 85%, var(--text));
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+}
+
+.demoIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.85;
+}
+
+.demoHint {
+  font-weight: 500;
+  font-size: 12px;
+  opacity: 0.8;
+  letter-spacing: 0;
+}
+
+@media (max-width: 720px) {
+  .demoBanner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 10px 14px;
+  }
+
+  .demoHint {
+    margin-left: 26px;
+  }
+}
