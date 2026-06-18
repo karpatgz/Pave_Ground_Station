@@ -40,9 +40,9 @@ export function Settings({ model: _model, dataSource, onDataSourceChange, loraEr
                 <h2 className="text-lg font-bold text-slate-800 tracking-tight">Detection Source</h2>
               </div>
               <p className="text-xs text-slate-500 leading-relaxed mb-5">
-                Choose where live victim detections come from. Simulation streams them from the
-                WebSocket video processor; LoRa reads them directly from the SX1268 radio over the
-                serial port.
+                Choose where live victim detections come from. RX Bridge streams them over
+                WebSocket from the PAVE-RX receiver; LoRa reads them directly from the SX1268 radio
+                over the serial port.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label="Detection source">
                 <button
@@ -62,9 +62,9 @@ export function Settings({ model: _model, dataSource, onDataSourceChange, loraEr
                     className={dataSource === "simulation" ? "text-indigo-600 mt-0.5" : "text-slate-400 mt-0.5"}
                   />
                   <span>
-                    <span className="block text-sm font-bold text-slate-800">Simulation (WebSocket)</span>
+                    <span className="block text-sm font-bold text-slate-800">RX Bridge</span>
                     <span className="block text-xs text-slate-500 mt-1 leading-relaxed">
-                      ws://localhost:8765 — pre-recorded UAV video processed by the edge model.
+                      ws://localhost:8765 — live detections relayed from the PAVE-RX LoRa receiver.
                     </span>
                   </span>
                 </button>

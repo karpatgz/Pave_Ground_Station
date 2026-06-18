@@ -24,23 +24,13 @@ PAVE Search Ground Station is the command center interface for UAV-based victim 
 ### Dashboard
 ![Dashboard](docs/screenshot-dashboard.png)
 
-### Dark Mode
-![Dark Mode](docs/screenshot-dark.png)
-
-### Missions
-![Missions](docs/screenshot-missions.png)
-
 ### Detections
 ![Detections](docs/screenshot-detections.png)
 
-### Transmission Logs
-![Logs](docs/screenshot-logs.png)
 
 ### Settings
 ![Settings](docs/screenshot-settings.png)
 
-### Mobile View
-<img src="docs/screenshot-mobile.png" alt="Mobile View" width="300">
 
 ## Tech Stack
 
